@@ -1,4 +1,5 @@
-import type { ItemKey, Scope, Verdict } from './types'
+import { percent } from './format'
+import type { Estimate, ItemKey, Scope, Verdict } from './types'
 
 export type Tone = 'good' | 'warn' | 'bad'
 
@@ -36,6 +37,15 @@ export const VERDICTS: Record<Verdict, { stamp: string; urdu: string; tone: Tone
     tone: 'bad',
     advice: 'This is well above what the work costs today. Get two more quotes and compare them line by line.',
   },
+}
+
+/** One sentence that says where the quote sits against the typical price. */
+export function headline(result: Pick<Estimate, 'ratio' | 'verdict'>): string {
+  const gap = Math.abs(result.ratio - 1)
+  if (gap < 0.015) return 'Your quote is right on the typical price.'
+  const side = result.ratio > 1 ? 'above' : 'below'
+  if (result.verdict === 'fair') return `Your quote is ${percent(gap)} ${side} the typical price, inside the fair range.`
+  return `Your quote is ${percent(gap)} ${side} the typical price.`
 }
 
 export interface Question {

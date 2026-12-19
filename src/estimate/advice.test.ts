@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { hasUpperRoof, paymentStages, questions, VERDICTS } from './advice'
+import { hasUpperRoof, headline, paymentStages, questions, VERDICTS } from './advice'
 import type { Scope } from './types'
 
 const SCOPES: Scope[] = ['grey', 'labour', 'complete', 'finishing']
@@ -43,6 +43,23 @@ describe('questions for the contractor', () => {
 
   it.each(SCOPES)('for %s are never more than six', (scope) => {
     expect(questions(scope, 'too-high', ['steel']).length).toBeLessThanOrEqual(6)
+  })
+})
+
+describe('the headline', () => {
+  it('says how far above or below the typical price the quote is', () => {
+    expect(headline({ ratio: 1.138, verdict: 'high' })).toBe('Your quote is 14% above the typical price.')
+    expect(headline({ ratio: 0.7, verdict: 'too-low' })).toBe('Your quote is 30% below the typical price.')
+  })
+
+  it('says when a fair quote is still off the typical price', () => {
+    expect(headline({ ratio: 0.95, verdict: 'fair' })).toBe(
+      'Your quote is 5% below the typical price, inside the fair range.',
+    )
+  })
+
+  it('says when the quote is right on it', () => {
+    expect(headline({ ratio: 1.005, verdict: 'fair' })).toBe('Your quote is right on the typical price.')
   })
 })
 

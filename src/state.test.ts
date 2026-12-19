@@ -58,7 +58,7 @@ describe('a shared link', () => {
       quote: '5,40,00,000',
       excluded: ['steel', 'woodwork'],
     }
-    const rates = { ...DEFAULT_RATE_TEXT, cement: '1700', margin: '12' }
+    const rates = { ...DEFAULT_RATE_TEXT, cement: '1,700', margin: '12' }
     const query = toQuery(form, rates)
     expect(query).toBe(
       'work=complete&finish=premium&dha=1&sqft=4500&total=54000000&without=steel.woodwork&p_cement=1700&p_margin=12',

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseAmount, percent, quantity, rs, rsRate, rsShort, steel } from './format'
+import { parseAmount, percent, quantity, rangeRate, rangeShort, rs, rsRate, rsShort, steel, steelRange } from './format'
 
 /** Writes expected text with plain spaces; the app uses no-break spaces. */
 const t = (text: string) => text.replace(/ /g, ' ')
@@ -25,6 +25,26 @@ describe('rupees', () => {
 
   it('per sq ft are rounded to the nearest 10', () => {
     expect(rsRate(3_208.04)).toBe(t('Rs 3,210'))
+  })
+})
+
+describe('ranges', () => {
+  it('of rates share one "Rs"', () => {
+    expect(rangeRate(2_887.24, 3_528.84)).toBe(t('Rs 2,890–3,530'))
+  })
+
+  it('of totals share one unit when they can', () => {
+    expect(rangeShort(10_178_000, 12_440_000)).toBe(t('Rs 1.02–1.24 crore'))
+    expect(rangeShort(4_500_000, 5_500_000)).toBe(t('Rs 45–55 lakh'))
+  })
+
+  it('of totals name both units when they differ', () => {
+    expect(rangeShort(9_500_000, 11_000_000)).toBe(t('Rs 95 lakh') + ' – ' + t('1.1 crore'))
+  })
+
+  it('of steel are in tonnes for a whole house', () => {
+    expect(steelRange(4_900, 7_000)).toBe(t('4.9–7 tonnes'))
+    expect(steelRange(850, 990)).toBe(t('850–990 kg'))
   })
 })
 

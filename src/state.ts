@@ -83,8 +83,10 @@ export const DEFAULT_RATE_VALUES: Record<RateKey, number> = {
   premium: DEFAULT_RATES.finishingPerSqft.premium,
 }
 
+const grouped = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 })
+
 export const DEFAULT_RATE_TEXT = Object.fromEntries(
-  RATE_KEYS.map((key) => [key, String(DEFAULT_RATE_VALUES[key])]),
+  RATE_KEYS.map((key) => [key, grouped.format(DEFAULT_RATE_VALUES[key])]),
 ) as RateText
 
 /** A typed price, or the Lahore default while the box is empty or not a number. */
@@ -128,8 +130,6 @@ export function toInput(form: FormState): QuoteInput {
 const SCOPES: Scope[] = ['grey', 'labour', 'complete', 'finishing']
 const FINISHES: FinishLevel[] = ['basic', 'standard', 'premium']
 const ITEMS: ItemKey[] = ['steel', 'plaster', 'electrical', 'plumbing', 'dpc', 'woodwork', 'sanitary', 'fittings']
-
-const grouped = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 })
 
 function positive(text: string | null): number | null {
   if (text === null) return null
@@ -187,7 +187,7 @@ export function fromQuery(search: string): { form: FormState; rates: RateText } 
   for (const key of RATE_KEYS) {
     const text = params.get(`p_${key}`)
     const value = text === null ? null : parseAmount(text)
-    if (value !== null) rates[key] = String(value)
+    if (value !== null) rates[key] = grouped.format(value)
   }
   return { form, rates }
 }

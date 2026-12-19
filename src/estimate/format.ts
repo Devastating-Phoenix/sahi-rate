@@ -31,15 +31,53 @@ export function rsRate(value: number): string {
   return rs(Math.round(value / 10) * 10)
 }
 
+/** A figure the family typed, such as the covered area, grouped but never rounded: 3,525. */
+export function count(value: number): string {
+  return whole.format(Math.round(value))
+}
+
 /** A whole quantity, grouped: 54,375. Rounded to a sensible step for big numbers. */
 export function quantity(value: number): string {
   const step = value >= 10_000 ? 100 : value >= 1_000 ? 10 : 1
   return whole.format(Math.round(value / step) * step)
 }
 
+/** Tonnes to one decimal place, which is as close as steel is ever weighed on site: 5,993 kg → "6". */
+function tonnes(kg: number): string {
+  return String(Number((kg / 1000).toFixed(1)))
+}
+
 /** Kilograms as tonnes when there are many: 3,825 kg → "3.8 tonnes". */
 export function steel(kg: number): string {
-  return kg >= 1_000 ? `${short(kg / 1000)}${NBSP}tonnes` : `${whole.format(Math.round(kg))}${NBSP}kg`
+  return kg >= 1_000 ? `${tonnes(kg)}${NBSP}tonnes` : `${whole.format(Math.round(kg))}${NBSP}kg`
+}
+
+/** A range of rates per sq ft: Rs 2,890–3,530. */
+export function rangeRate(low: number, high: number): string {
+  const tens = (value: number) => whole.format(Math.round(value / 10) * 10)
+  return `Rs${NBSP}${tens(low)}–${tens(high)}`
+}
+
+function unitOf(amount: number): 'crore' | 'lakh' | null {
+  if (amount >= 9_995_000) return 'crore'
+  if (amount >= 100_000) return 'lakh'
+  return null
+}
+
+/** A range of totals in the words people use: Rs 1.02–1.24 crore, Rs 95 lakh – 1.1 crore. */
+export function rangeShort(low: number, high: number): string {
+  const unit = unitOf(low)
+  if (unit !== null && unit === unitOf(high)) {
+    const size = unit === 'crore' ? 1e7 : 1e5
+    return `Rs${NBSP}${short(low / size)}–${short(high / size)}${NBSP}${unit}`
+  }
+  return `${rsShort(low)} – ${rsShort(high).replace(`Rs${NBSP}`, '')}`
+}
+
+/** A range of steel: 4.9–7 tonnes, or 850–1,020 kg for a small job. */
+export function steelRange(lowKg: number, highKg: number): string {
+  if (highKg >= 1_000) return `${tonnes(lowKg)}–${tonnes(highKg)}${NBSP}tonnes`
+  return `${whole.format(Math.round(lowKg))}–${whole.format(Math.round(highKg))}${NBSP}kg`
 }
 
 /** A share as a whole percentage: 0.138 → "14%". */
