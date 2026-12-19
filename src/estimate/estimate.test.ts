@@ -136,6 +136,10 @@ describe('the verdict', () => {
     expect(estimate(input({ quoteAmount: Number.NaN }))).toBeNull()
   })
 
+  it('waits when the prices typed in leave nothing to compare with', () => {
+    expect(estimate(input({ scope: 'labour' }), { ...DEFAULT_RATES, labourPerSqft: 0 })).toBeNull()
+  })
+
   it('spots a total typed as a rate, and a rate typed as a total', () => {
     expect(looksMistyped({ quoteMode: 'perSqft', quoteAmount: 3_400 })).toBe(false)
     expect(looksMistyped({ quoteMode: 'perSqft', quoteAmount: 7_000_000 })).toBe(true)

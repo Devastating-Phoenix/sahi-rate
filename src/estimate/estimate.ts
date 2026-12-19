@@ -193,6 +193,8 @@ export function estimate(input: QuoteInput, rates: Rates = DEFAULT_RATES): Estim
   }
 
   const typicalPerSqft = base * uplift
+  // Prices typed as zero leave nothing to compare with.
+  if (!(typicalPerSqft > 0)) return null
   const quotedPerSqft = input.quoteMode === 'perSqft' ? input.quoteAmount : input.quoteAmount / area
   const quotedTotal = input.quoteMode === 'total' ? input.quoteAmount : input.quoteAmount * area
   const ratio = quotedPerSqft / typicalPerSqft
