@@ -6,6 +6,8 @@ Check a house construction quote in Pakistan against today’s prices, in about 
 
 **Try a filled-in example:** [a 10 marla, two-storey house quoted at Rs 3,650 per sq ft](https://devastating-phoenix.github.io/sahi-rate/?sqft=3525&rate=3650)
 
+![Sahi Rate checking a quote of Rs 3,650 per sq ft for a 10 marla house: the stamp says High, 14% above the typical price of Rs 3,210](docs/screenshot.png)
+
 ## The problem
 
 A family building a house gets one or two quotes from contractors, usually as a single rate per square foot:
