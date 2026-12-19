@@ -38,6 +38,11 @@ describe('ranges', () => {
     expect(rangeShort(4_500_000, 5_500_000)).toBe(t('Rs 45–55 lakh'))
   })
 
+  it('of totals give both ends the same decimal places', () => {
+    expect(rangeShort(39_000_000, 47_700_000)).toBe(t('Rs 3.90–4.77 crore'))
+    expect(rangeShort(20_000_000, 25_000_000)).toBe(t('Rs 2.0–2.5 crore'))
+  })
+
   it('of totals name both units when they differ', () => {
     expect(rangeShort(9_500_000, 11_000_000)).toBe(t('Rs 95 lakh') + ' – ' + t('1.1 crore'))
   })

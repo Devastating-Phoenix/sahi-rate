@@ -64,12 +64,19 @@ function unitOf(amount: number): 'crore' | 'lakh' | null {
   return null
 }
 
+/** Both ends of a range to the same decimal places, so 3.9 and 4.77 read as 3.90–4.77. */
+function shortPair(low: number, high: number): string {
+  const ends = [short(low), short(high)]
+  const places = Math.max(...ends.map((end) => (end.split('.')[1] ?? '').length))
+  return ends.map((end) => Number(end).toFixed(places)).join('–')
+}
+
 /** A range of totals in the words people use: Rs 1.02–1.24 crore, Rs 95 lakh – 1.1 crore. */
 export function rangeShort(low: number, high: number): string {
   const unit = unitOf(low)
   if (unit !== null && unit === unitOf(high)) {
     const size = unit === 'crore' ? 1e7 : 1e5
-    return `Rs${NBSP}${short(low / size)}–${short(high / size)}${NBSP}${unit}`
+    return `Rs${NBSP}${shortPair(low / size, high / size)}${NBSP}${unit}`
   }
   return `${rsShort(low)} – ${rsShort(high).replace(`Rs${NBSP}`, '')}`
 }
