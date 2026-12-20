@@ -1,4 +1,11 @@
-import { useState } from 'react'
+import { Button } from '@astryxdesign/core/Button'
+import { Collapsible } from '@astryxdesign/core/Collapsible'
+import { Grid } from '@astryxdesign/core/Grid'
+import { Heading } from '@astryxdesign/core/Heading'
+import { InputGroup, InputGroupText } from '@astryxdesign/core/InputGroup'
+import { Text } from '@astryxdesign/core/Text'
+import { TextInput } from '@astryxdesign/core/TextInput'
+import { VStack } from '@astryxdesign/core/VStack'
 import { RATES_AS_OF, RATES_PLACE } from '../estimate/defaults'
 import {
   changedRates,
@@ -23,55 +30,71 @@ interface Props {
 }
 
 export function PricesPanel({ rates, onChange }: Props) {
-  // Open on a wide screen, where there is room beside the check; folded away on a phone.
-  const [open] = useState(() => window.matchMedia('(min-width: 1080px)').matches)
   const changed = changedRates(rates)
 
   return (
-    <details className="prices" open={open}>
-      <summary className="prices__summary">
-        <span className="prices__title">Prices used</span>
-        <span className="prices__note">
-          {changed.length > 0
-            ? `You changed ${changed.length === 1 ? 'one' : changed.length} of them`
-            : `${RATES_PLACE}, ${RATES_AS_OF}`}
+    <Collapsible
+      className="prices"
+      defaultIsOpen={false}
+      trigger={
+        <span className="prices__trigger">
+          <Text as="span" weight="medium">
+            Prices used
+          </Text>
+          <Text as="span" type="supporting">
+            {changed.length > 0
+              ? `You changed ${changed.length === 1 ? 'one' : changed.length} of them`
+              : `${RATES_PLACE}, ${RATES_AS_OF}`}
+          </Text>
         </span>
-      </summary>
-      <div className="prices__body">
-        <p className="field__hint">Change any price to match your city or your supplier. The check updates as you type.</p>
+      }
+    >
+      <VStack gap={6} hAlign="stretch" className="prices__body">
+        <Text as="p" type="supporting">
+          Change any price to match your city or your supplier. The check updates as you type.
+        </Text>
         {GROUPS.map((group) => (
-          <fieldset key={group.id} className="prices__group">
-            <legend className="prices__legend">{group.title}</legend>
-            {RATE_FIELDS.filter((field) => field.group === group.id).map((field) => {
-              const isMargin = field.key === 'margin'
-              return (
-                <label key={field.key} className={changed.includes(field.key) ? 'price is-changed' : 'price'}>
-                  <span className="price__name">
-                    {field.label}
-                    <span className="price__unit">{isMargin ? 'on top of the cost' : field.unit}</span>
-                  </span>
-                  <span className="input input--compact">
-                    {!isMargin && <span className="input__affix">Rs</span>}
-                    <input
+          <VStack key={group.id} gap={3} hAlign="stretch">
+            <Heading level={3} className="prices__group">
+              {group.title}
+            </Heading>
+            <Grid columns={{ minWidth: 220 }} gap={4}>
+              {RATE_FIELDS.filter((field) => field.group === group.id).map((field) => {
+                const isMargin = field.key === 'margin'
+                const unit = isMargin ? 'On top of the cost' : field.unit.charAt(0).toUpperCase() + field.unit.slice(1)
+                const lahore = `${grouped.format(DEFAULT_RATE_VALUES[field.key])}${isMargin ? '%' : ''}`
+                return (
+                  <InputGroup
+                    key={field.key}
+                    size="md"
+                    label={field.label}
+                    description={changed.includes(field.key) ? `${unit}. ${RATES_PLACE} price ${lahore}` : unit}
+                  >
+                    {!isMargin && <InputGroupText>Rs</InputGroupText>}
+                    <TextInput
+                      label={isMargin ? 'in percent' : 'in rupees'}
+                      isLabelHidden
                       inputMode="decimal"
                       autoComplete="off"
                       value={rates[field.key]}
                       placeholder={grouped.format(DEFAULT_RATE_VALUES[field.key])}
-                      onChange={(event) => onChange({ ...rates, [field.key]: event.target.value })}
+                      onChange={(value) => onChange({ ...rates, [field.key]: value })}
                     />
-                    {isMargin && <span className="input__affix">%</span>}
-                  </span>
-                </label>
-              )
-            })}
-          </fieldset>
+                    {isMargin && <InputGroupText>%</InputGroupText>}
+                  </InputGroup>
+                )
+              })}
+            </Grid>
+          </VStack>
         ))}
         {changed.length > 0 && (
-          <button type="button" className="button" onClick={() => onChange({ ...DEFAULT_RATE_TEXT })}>
-            Reset to {RATES_PLACE} prices
-          </button>
+          <Button
+            variant="secondary"
+            label={`Reset to ${RATES_PLACE} prices`}
+            onClick={() => onChange({ ...DEFAULT_RATE_TEXT })}
+          />
         )}
-      </div>
-    </details>
+      </VStack>
+    </Collapsible>
   )
 }

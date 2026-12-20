@@ -1,0 +1,32 @@
+/*
+  Tailwind, only for the components that come from 21st (src/components/ui). Its theme and utilities load
+  without the preflight reset, and it reads that one folder, so Astryx and styles.css keep the rest of the page.
+*/
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./components/ui";
+/* Words that the scan picks up from comments and props in those files, never used as classes. */
+@source not inline("transform transition shadow ring filter");
+
+/* The 21st components draw in the Astryx theme's own colours and faces, read live from its tokens. */
+@theme inline {
+  --color-ink: var(--color-text-primary);
+  --color-ink-muted: var(--color-text-secondary);
+  --color-paper: var(--color-background-surface);
+  --color-paper-muted: var(--color-background-muted);
+  --color-rule: var(--color-border);
+  --color-rule-strong: var(--color-border-emphasized);
+  --color-signal: var(--color-accent);
+  --color-warn: var(--color-warning);
+  --color-warn-ink: var(--color-text-warning);
+  --color-bar: var(--color-track);
+  --color-on-signal: var(--color-on-accent);
+  --font-body: var(--font-family-body);
+  --font-heading: var(--font-family-heading);
+  --font-stamp: var(--font-family-stamp);
+  --font-urdu: var(--font-family-urdu);
+  --text-sm: var(--font-size-sm);
+  --text-base: var(--font-size-base);
+  --text-lg: var(--font-size-lg);
+}

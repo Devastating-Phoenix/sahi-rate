@@ -108,8 +108,31 @@ Every push to `main` runs the tests, builds the site and publishes it to GitHub 
   material list, questions and payment stages. No React here; all of it is tested.
 - [`src/state.ts`](src/state.ts): the form, and turning it into a short web address and back.
 - [`src/share.ts`](src/share.ts): the WhatsApp message.
-- [`src/components`](src/components): the form, the prices panel and the slip with its stamp and range line.
-- [`src/styles.css`](src/styles.css): one stylesheet. Type is Archivo, using its width axis for the headings
-  and for tables on phones, and Noto Nastaliq Urdu for the Urdu words.
+- [`src/components`](src/components): the form, the prices panel, the check and the report, built from
+  [Astryx](https://astryx.atmeta.com) components.
+- [`src/components/ui`](src/components/ui): the rubber stamp, number ticker, partition bar, milestone timeline and
+  hover swap button (see Credits). They are styled with Tailwind, which only reads this folder
+  ([`src/tailwind.css`](src/tailwind.css)).
+- [`src/themes/field-manual`](src/themes/field-manual): the Astryx theme: manila paper, blue-black ink and rules, one
+  office blue, brick red for warnings, square edges. Type is Archivo, Oswald on the stamp and Noto Nastaliq Urdu for
+  the Urdu words.
+- [`src/styles.css`](src/styles.css): the page's own layout, on top of the theme.
+
+## Credits
+
+- The verdict stamp is [Rubber Stamp](https://21st.dev/@xevrion/components/xevrion-rubber-stamp) by xevrion,
+  from 21st.dev under the MIT License ([notice](THIRD-PARTY-NOTICES.md)). It was installed with the 21st CLI and
+  changed to press each new verdict in English and Urdu.
+- Rebuilt from their live previews on 21st.dev, whose code sits behind a paid fetch:
+  [Milestone Timeline](https://21st.dev/@olewandowski1/components/timeline-1) by olewandowski1 for the payment
+  stages, [Partition Bar](https://21st.dev/@8starlabs/components/partition-bar) by 8starlabs for the measuring scale
+  and [Number Ticker Currency Counter](https://21st.dev/@shadcnspace/components/number-ticker-02) by shadcnspace for
+  the rolling totals.
+- The theme's colours are rebuilt as an Astryx theme from the live preview of
+  [ChemE PM Industrial Field Manual](https://21st.dev/@samkylai/themes/cheme-pm-industrial-field-manual-1787337455005)
+  by samuel on 21st.dev.
+- The WhatsApp button's hover swap is rebuilt from Jitter's
+  [Button: Hover Effect](https://jitter.video/template/button-hover-effect/) template.
+- Icons are [Lucide](https://lucide.dev); the stamp moves with [Motion](https://motion.dev).
 
 Built from scratch for Banao Express, December 2026, with React, TypeScript and Vite.

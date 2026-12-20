@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import { Grid } from '@astryxdesign/core/Grid'
+import { Heading } from '@astryxdesign/core/Heading'
+import { Link } from '@astryxdesign/core/Link'
+import { Text } from '@astryxdesign/core/Text'
+import { VStack } from '@astryxdesign/core/VStack'
 import { PricesPanel } from './components/PricesPanel'
 import { QuoteForm } from './components/QuoteForm'
+import { Report } from './components/Report'
 import { SiteFooter } from './components/SiteFooter'
 import { Slip } from './components/Slip'
 import { StampMark } from './components/Stamp'
@@ -50,57 +56,66 @@ export function App() {
   }
 
   return (
-    <div className="page">
+    <>
       <header className="masthead">
         <a className="brand" href={import.meta.env.BASE_URL}>
           <StampMark className="brand__mark" />
-          <span className="brand__name">Sahi Rate</span>
-          <span className="brand__urdu" lang="ur" dir="rtl">
+          <Text as="span" className="brand__name">
+            Sahi Rate
+          </Text>
+          <bdi className="brand__urdu" lang="ur" dir="rtl">
             صحیح ریٹ
-          </span>
+          </bdi>
         </a>
-        <p className="masthead__note">
+        <Text as="p" type="supporting">
           {RATES_PLACE} prices, checked {RATES_AS_OF}
-        </p>
+        </Text>
       </header>
 
       <main className="layout">
-        <div className="intro">
-          <h1 className="intro__title">Is your contractor’s quote fair?</h1>
-          <p className="intro__lead">
-            Enter the quote and the size of your house. Sahi Rate checks it against today’s prices for cement, steel,
-            bricks and labour, then tells you what to ask before you sign.
-          </p>
-          {!result && (
-            <button type="button" className="link-button intro__example" onClick={showExample}>
-              See an example check
-            </button>
-          )}
-        </div>
+        <Grid columns={1} className="bench">
+          <section className="desk" aria-labelledby="page-title">
+            <VStack gap={3} hAlign="start" className="intro">
+              <Heading level={1} id="page-title" className="intro__title">
+                Is your contractor’s quote fair?
+              </Heading>
+              <Text as="p" className="intro__lead">
+                Enter the quote and the size of your house. Sahi Rate checks it against today’s prices for cement,
+                steel, bricks and labour, then tells you what to ask before you sign.
+              </Text>
+              {!result && (
+                <Link onClick={showExample} className="intro__example">
+                  See an example check
+                </Link>
+              )}
+            </VStack>
+            <QuoteForm form={form} onChange={setForm} />
+            <PricesPanel rates={rates} onChange={setRates} />
+          </section>
 
-        <div className="bench">
-          <QuoteForm form={form} onChange={setForm} />
-          <PricesPanel rates={rates} onChange={setRates} />
-        </div>
+          <aside className="check" id="check" ref={checkRef} aria-label="Quote check">
+            <Slip result={result} shareUrl={shareUrl} onExample={showExample} />
+          </aside>
+        </Grid>
 
-        <section className="result" id="check" ref={checkRef} aria-label="Quote check">
-          <Slip result={result} shareUrl={shareUrl} onExample={showExample} />
-        </section>
+        {result && <Report result={result} />}
       </main>
 
       <SiteFooter />
 
       {result && !checkOnScreen && (
-        <div className="peek">
-          <span className={`peek__word peek__word--${VERDICTS[result.verdict].tone}`}>
+        <p className="peek">
+          <strong className={`peek__word peek__word--${VERDICTS[result.verdict].tone}`}>
             {VERDICTS[result.verdict].stamp}
-          </span>
-          <span className="peek__text">{headline(result)}</span>
+          </strong>
+          <Text as="span" className="peek__text">
+            {headline(result)}
+          </Text>
           <a className="peek__link" href="#check">
             See the check
           </a>
-        </div>
+        </p>
       )}
-    </div>
+    </>
   )
 }
